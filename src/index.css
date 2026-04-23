@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-light: #f5f5f5;
+  --color-primary: #e5e5e5;
+  --color-primary-dark: #737373;
+  --color-accent-light: #d4d4d8;
+  --color-accent: #52525b;
+  --color-accent-dark: #27272a;
+
+  --color-beige-50: #fdfcfb;
+  --color-beige-100: #f7f4ef;
+  --color-beige-200: #eee9e0;
+  --color-beige-300: #e1d8c9;
+  --color-beige-400: #cbbdaf;
+  --color-beige-500: #b49f8b;
+  --color-beige-600: #a38772;
+  --color-beige-700: #886d5e;
+  --color-beige-800: #6f5a4f;
+  --color-beige-900: #5c4b43;
+
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Outfit", sans-serif;
+
+  --animate-fade-in: fadeIn 0.5s ease-out;
+  --animate-slide-up: slideUp 0.5s ease-out;
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    0% {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-zinc-800 font-sans antialiased;
+    overflow-x: hidden;
+    width: 100%;
+    overscroll-behavior: none;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  .lenis.lenis-scrolling iframe {
+    pointer-events: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display text-zinc-900;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply bg-beige-700 text-white px-8 py-3 rounded-full font-medium transition-all duration-300 hover:bg-beige-800 hover:shadow-lg active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent border-2 border-beige-700 text-beige-700 px-8 py-3 rounded-full font-medium transition-all duration-300 hover:bg-beige-50 active:scale-95;
+  }
+
+  .glass-card {
+    @apply bg-white border border-white/20 shadow-xl rounded-2xl;
+  }
+}
+
+/* Swiper custom styles */
+.swiper-pagination-bullet-active {
+  @apply !bg-beige-600;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  @apply !text-white !w-12 !h-12 !bg-black/20 !rounded-full !backdrop-blur-sm transition-all duration-300 hover:!bg-black/40 !z-30;
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  @apply !text-xl font-bold;
+}
